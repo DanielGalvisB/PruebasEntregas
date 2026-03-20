@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Organizapp Backend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #333;
+        }
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            padding-left: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Documentación del Proyecto</h1>
+<h2>Organizapp – Backend</h2>
+
+<h2>1. Introducción</h2>
+<p>
+El presente documento describe el desarrollo del backend del proyecto <strong>Organizapp</strong>, enfocado en la implementación de buenas prácticas como la separación de capas mediante DTOs, organización del código y control del flujo de datos en la API.
+</p>
+<p>
+El objetivo principal es garantizar un sistema mantenible, seguro y escalable, evitando el acoplamiento entre la capa de persistencia y la capa de presentación.
+</p>
+
+<h2>2. Organización del equipo</h2>
+<ul>
+    <li><strong>Backend:</strong> Mauricio, Nicolás</li>
+    <li><strong>Frontend:</strong> Camila, Daniel</li>
+    <li><strong>Base de datos:</strong> Pipe, Diego</li>
+    <li><strong>Documentación:</strong> Trabajo colaborativo (liderado por Daniel)</li>
+</ul>
+
+<h2>3. Descripción general del sistema</h2>
+<p>El backend está diseñado bajo una arquitectura por capas:</p>
+<ul>
+    <li><strong>Controladores (Controllers):</strong> Manejan las solicitudes HTTP</li>
+    <li><strong>Servicios (Services):</strong> Contienen la lógica de negocio</li>
+    <li><strong>Repositorios (Repositories):</strong> Acceso a la base de datos</li>
+    <li><strong>Entidades (Entities):</strong> Representación del modelo de datos</li>
+    <li><strong>DTOs:</strong> Intermediarios entre API y modelo de datos</li>
+</ul>
+
+<h2>4. Implementación de DTOs</h2>
+
+<h3>4.1. Objetivo</h3>
+<p>
+Implementar DTOs (Data Transfer Objects) para evitar exponer directamente las entidades JPA en la API, mejorando la seguridad y mantenibilidad.
+</p>
+
+<blockquote>
+Se implementaron DTOs para desacoplar el modelo de persistencia del contrato HTTP
+</blockquote>
+
+<h3>4.2. Clases implementadas</h3>
+
+<h4>UserRequestDto</h4>
+<ul>
+    <li>Función: Recibir datos desde el cliente (POST/PUT)</li>
+    <li>Uso: Creación o actualización de usuarios</li>
+    <li>Contiene solo los campos necesarios de entrada</li>
+</ul>
+
+<h4>UserResponseDto</h4>
+<ul>
+    <li>Función: Enviar información al cliente</li>
+    <li>Uso: Respuestas de la API</li>
+    <li>Excluye datos sensibles</li>
+</ul>
+
+<h4>ProcessRequestDto</h4>
+<ul>
+    <li>Función: Recibir datos para procesos</li>
+    <li>Uso: Creación o modificación de procesos</li>
+</ul>
+
+<h4>ProcessResponseDto</h4>
+<ul>
+    <li>Función: Responder con datos del proceso</li>
+    <li>Uso: Consultas desde el frontend</li>
+</ul>
+
+<h3>4.3. Flujo de datos</h3>
+<ol>
+    <li>Cliente envía solicitud → RequestDto</li>
+    <li>Controlador recibe → valida → pasa a servicio</li>
+    <li>Servicio procesa → interactúa con entidad</li>
+    <li>Resultado → se convierte a ResponseDto</li>
+    <li>Se retorna al cliente</li>
+</ol>
+
+<h2>5. Procesos por clase</h2>
+
+<h3>Controladores</h3>
+<ul>
+    <li>Reciben solicitudes HTTP</li>
+    <li>Utilizan DTOs</li>
+    <li>Delegan la lógica al servicio</li>
+</ul>
+
+<h3>Servicios</h3>
+<ul>
+    <li>Contienen la lógica de negocio</li>
+    <li>Transforman DTO → Entidad y viceversa</li>
+</ul>
+
+<h3>Repositorios</h3>
+<ul>
+    <li>Gestionan acceso a la base de datos</li>
+</ul>
+
+<h3>Entidades</h3>
+<ul>
+    <li>Representan tablas en la base de datos</li>
+</ul>
+
+<h3>DTOs</h3>
+<ul>
+    <li>Separan capas</li>
+    <li>Controlan datos de entrada y salida</li>
+</ul>
+
+<h2>6. Asignación de tareas</h2>
+<ul>
+    <li>Jesús Nicolás: Issue #2 (DTOs Company)</li>
+    <li>Andrés: Issue #1</li>
+    <li>Mauricio: Issue #3</li>
+    <li>Daniel Galvis: Documentación</li>
+</ul>
+
+<h2>7. Observaciones</h2>
+<ul>
+    <li>Buena organización del equipo</li>
+    <li>Uso correcto de DTOs</li>
+    <li>Documentación como entregable clave</li>
+</ul>
+
+<h2>8. Pruebas</h2>
+
+<h3>8.1. Objetivo</h3>
+<ul>
+    <li>Validar funcionamiento del sistema</li>
+    <li>Verificar uso correcto de DTOs</li>
+</ul>
+
+<h3>8.2. Tipos de pruebas</h3>
+
+<h4>Pruebas unitarias</h4>
+<ul>
+    <li>Validan métodos individuales</li>
+</ul>
+
+<h4>Pruebas de integración</h4>
+<ul>
+    <li>Validan interacción entre capas</li>
+</ul>
+
+<h4>Pruebas de API</h4>
+<ul>
+    <li>Uso de Postman o Insomnia</li>
+</ul>
+
+<h3>8.3. Casos de prueba</h3>
+<ul>
+    <li>Crear usuario</li>
+    <li>Listar usuarios sin contraseña</li>
+    <li>Crear proceso válido</li>
+    <li>Validar errores</li>
+</ul>
+
+<h3>8.4. Observaciones</h3>
+<ul>
+    <li>Mínimo 3 pruebas unitarias</li>
+    <li>Automatización recomendada</li>
+</ul>
+
+<h2>9. Conclusiones</h2>
+<ul>
+    <li>DTOs mejoran la arquitectura</li>
+    <li>Separación de responsabilidades</li>
+    <li>Estructura organizada</li>
+    <li>Importancia de las pruebas</li>
+</ul>
+
+</body>
+</html>
